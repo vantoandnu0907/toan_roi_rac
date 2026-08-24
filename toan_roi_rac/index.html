@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô phỏng Branch & Bound - Bài toán cái túi 0/1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="container">
+        <header>
+            <h1>BRANCH & BOUND</h1>
+            <p class="subtitle">0/1 KNAPSACK VISUALIZER</p>
+        </header>
+
+        <!-- Nhập liệu -->
+        <section class="card">
+            <div class="input-header">
+                <div class="input-group">
+                    <label>Sức chứa túi (W):</label>
+                    <input type="number" id="capacity" value="14" min="1">
+                </div>
+                <div class="actions">
+                    <button id="btn-sample" class="btn btn-secondary">Dữ liệu mẫu</button>
+                    <button id="btn-clear" class="btn btn-danger">Xóa tất cả</button>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table id="input-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên vật</th>
+                            <th>Khối lượng (w)</th>
+                            <th>Giá trị (v)</th>
+                            <th>Đơn giá (v/w)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="item-list"></tbody>
+                </table>
+            </div>
+            <button id="btn-add" class="btn btn-outline">+ Thêm đồ vật</button>
+            <button id="btn-start" class="btn btn-primary btn-big">BẮT ĐẦU GIẢI THUẬT</button>
+        </section>
+
+        <!-- Bước 1: Sắp xếp -->
+        <section id="step1" class="card hidden">
+            <h3>BƯỚC 1: TÍNH ĐƠN GIÁ & SẮP XẾP GIẢM DẦN</h3>
+            <div id="sorted-display"></div>
+        </section>
+
+        <!-- Bước 2: Mô phỏng -->
+        <section id="step2" class="card hidden">
+            <div class="sim-controls">
+                <h3>BƯỚC 2: SƠ ĐỒ CÂY QUYẾT ĐỊNH</h3>
+                <div class="btns">
+                    <button id="btn-prev" class="btn">◀ Quay lại</button>
+                    <button id="btn-next" class="btn btn-success">Bước tiếp ▶</button>
+                    <button id="btn-auto" class="btn btn-info">Chạy tự động</button>
+                    <button id="btn-reset" class="btn">🔄 Reset</button>
+                </div>
+            </div>
+
+            <div class="speed-box">
+                <label>Tốc độ chạy:</label>
+                <input type="range" id="speed" min="200" max="2000" value="1000">
+            </div>
+
+            <!-- Khung CHI TIẾT NODE đưa lên TRÊN sơ đồ -->
+            <div id="node-detail-top" class="detail-box-top">
+                <div class="detail-top-header">
+                    <h4>🔍 CHI TIẾT NODE ĐANG XÉT</h4>
+                    <div class="best-pill">Kỷ lục (Best V): <span id="current-best">0</span></div>
+                </div>
+                <div id="detail-content" class="detail-grid">
+                    <span class="placeholder-text">Chưa chọn node nào. Hãy bấm Bắt đầu hoặc click vào từng node bên dưới...</span>
+                </div>
+            </div>
+
+            <!-- Khung Zoom và Toàn bộ Sơ đồ Cây -->
+            <div class="tree-viewport-container">
+                <div class="zoom-toolbar">
+                    <button id="btn-zoom-in" class="btn-tool" title="Phóng to">+</button>
+                    <button id="btn-zoom-out" class="btn-tool" title="Thu nhỏ">-</button>
+                    <button id="btn-zoom-reset" class="btn-tool" title="Tỷ lệ 100%">100%</button>
+                    <button id="btn-fit-view" class="btn-tool" title="Vừa khung nhìn">Fit</button>
+                    <span id="zoom-level-text">100%</span>
+                </div>
+
+                <div id="tree-viewport">
+                    <div id="tree-canvas">
+                        <svg id="tree-svg"></svg>
+                        <div id="tree-nodes"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kết quả -->
+        <section id="result" class="card hidden">
+            <div class="res-grid">
+                <div class="res-left">
+                    <h3>🏆 KẾT QUẢ TỐI ƯU</h3>
+                    <div id="res-items"></div>
+                    <p>Tổng giá trị (Max V): <strong id="res-v">0</strong></p>
+                    <p>Tổng khối lượng: <strong id="res-w">0</strong> / <span id="res-c">0</span></p>
+                </div>
+                <div class="res-right">
+                    <h3>📊 THỐNG KÊ DUYỆT</h3>
+                    <p>Tổng số nhánh vét cạn: <span id="stat-brute">0</span> nodes</p>
+                    <p>Số node B&B đã sinh: <span id="stat-bnb">0</span> nodes</p>
+                    <p>Số nhánh bị cắt tỉa (Pruned): <span id="stat-pruned" style="color:var(--danger)">0</span></p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
